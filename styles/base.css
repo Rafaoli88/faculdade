@@ -1,0 +1,582 @@
+    /* ─────────────────────────────────────────
+       RESET GLOBAL
+       Zera margens, paddings e define box-sizing
+       para todos os elementos e pseudo-elementos.
+       Evita comportamentos inesperados entre browsers.
+    ───────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       VARIÁVEIS CSS (TOKENS DE DESIGN)
+       Centraliza todas as cores do sistema.
+       Alterar aqui reflete em todo o projeto.
+    ───────────────────────────────────────── */
+    :root {
+      --blue:        rgb(47, 10, 212);   /* azul principal (botão Atualizar) */
+      --blue-hover:  #2608b5;            /* azul escurecido no hover do botão */
+      --white:       #ffffff;
+      --gray-100:    #F7F7F7;            /* fundo da página */
+      --gray-200:    #EFEFEF;            /* fundo de cards e hover */
+      --gray-300:    #E0E0E0;            /* bordas */
+      --gray-500:    #9A9A9A;            /* textos secundários */
+      --gray-700:    #444444;            /* textos de apoio */
+      --black:       #111111;            /* textos principais */
+      --red-light:   #FEF2F2;            /* fundo hover do botão Sair */
+      --red:         #dc2626;            /* cor do texto do botão Sair */
+    }
+
+    /* ─────────────────────────────────────────
+       BASE DO DOCUMENTO
+       Define fonte padrão e garante altura mínima
+       de 100% da viewport em todos os cenários.
+    ───────────────────────────────────────── */
+    html, body {
+      height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-100);
+      color: var(--black);
+    }
+
+    /* ─────────────────────────────────────────
+       HEADER
+       Barra superior fixa com dois grupos:
+       esquerda (marca) e direita (usuário + ações).
+       
+       justify-content: space-between → empurra
+       os dois grupos para as extremidades.
+       
+       border-bottom → linha sutil de separação
+       entre header e conteúdo.
+    ───────────────────────────────────────── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 100px;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-300);
+      font-family: 'Sora', sans-serif;
+    }
+
+    /* ─────────────────────────────────────────
+       MARCA (lado esquerdo do header)
+       Agrupa nome do sistema e subtítulo.
+    ───────────────────────────────────────── */
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .brand p {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    /* ─────────────────────────────────────────
+       ÁREA DO USUÁRIO (lado direito do header)
+       Flex row com: avatar + info + botões.
+       gap → espaçamento entre cada filho direto.
+    ───────────────────────────────────────── */
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 20px; /* espaçamento entre o bloco de usuário e os botões */
+    }
+
+    /* ─────────────────────────────────────────
+       AVATAR
+       Círculo com as iniciais do usuário.
+       
+       border-radius: 50% → torna o quadrado em círculo.
+       Cores vindas da paleta de azul para combinar
+       com o botão primário.
+    ───────────────────────────────────────── */
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #dbeafe; /* azul bem claro */
+      color: #1d4ed8;      /* azul escuro para o texto das iniciais */
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0; /* impede o círculo de encolher em telas menores */
+    }
+
+    /* ─────────────────────────────────────────
+       INFORMAÇÕES DO USUÁRIO
+       Texto de nome e cargo ao lado do avatar.
+    ───────────────────────────────────────── */
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-info p {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .user-info span {
+      font-size: 11px;
+      color: var(--gray-500);
+    }
+
+    /* ─────────────────────────────────────────
+       GRUPO DE BOTÕES DE AÇÃO
+       Flex row para alinhar os botões lado a lado
+       com espaçamento consistente.
+    ───────────────────────────────────────── */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ─────────────────────────────────────────
+       BOTÃO BASE
+       Estilo compartilhado por todos os botões.
+       Removido border padrão do browser e
+       adicionado borda fina própria do sistema.
+       
+       cursor: pointer → feedback visual de clicável.
+       transition → suaviza a mudança de cor no hover.
+    ───────────────────────────────────────── */
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Sora', sans-serif;
+      cursor: pointer;
+      border: 1px solid var(--gray-300);
+      background: var(--white);
+      color: var(--gray-700);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--gray-200);
+      border-color: var(--gray-500);
+    }
+
+    /* ─────────────────────────────────────────
+       BOTÃO PRIMÁRIO (Atualizar)
+       Sobrescreve o btn base com cor sólida azul.
+       border-color igual ao fundo → sem borda visível.
+    ───────────────────────────────────────── */
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+    }
+
+    /* ─────────────────────────────────────────
+       BOTÃO DE PERIGO (Sair)
+       Fundo transparente com texto vermelho.
+       Sinaliza ação destrutiva sem ser agressivo.
+       No hover, fundo levemente vermelho.
+    ───────────────────────────────────────── */
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border-color: var(--gray-300);
+    }
+
+    .btn-danger:hover {
+      background: var(--red-light);
+      border-color: var(--red);
+    }
+
+    /* ─────────────────────────────────────────
+       CONTEÚDO PRINCIPAL
+       Área abaixo do header.
+       padding → espaçamento interno das bordas.
+       max-width + margin auto → centraliza o conteúdo
+       e limita a largura em telas grandes.
+    ───────────────────────────────────────── */
+    main {
+      padding: 32px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ─────────────────────────────────────────
+       CABEÇALHO DA SEÇÃO
+       Linha com título + badge de contagem
+       à esquerda e botão de ação à direita.
+    ───────────────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      color: var(--black);
+    }
+
+    /* ─────────────────────────────────────────
+       BADGE DE CONTAGEM
+       Pill (pílula) arredondado ao lado do título.
+       border-radius: 99px → valor alto garante
+       extremidades totalmente arredondadas
+       independente do tamanho do texto.
+    ───────────────────────────────────────── */
+    .badge {
+      background: var(--gray-200);
+      border: 1px solid var(--gray-300);
+      color: var(--gray-700);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 99px;
+    }
+
+    /* ─────────────────────────────────────────
+       GRID DE BASES
+       Layout responsivo com colunas automáticas.
+       
+       auto-fill → cria tantas colunas quanto cabem.
+       minmax(200px, 1fr) → cada coluna tem no mínimo
+       200px e pode crescer igualmente (1fr).
+       
+       Resultado: 1 coluna em mobile, 2 em tablet,
+       3+ em desktop — sem media queries.
+    ───────────────────────────────────────── */
+    .bases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    /* ─────────────────────────────────────────
+       CARD DE BASE
+       Container branco com borda fina.
+       flex-direction: column → empilha os filhos
+       verticalmente (ícone, título, subtítulo).
+       
+       cursor: pointer → indica que é clicável.
+       transition → anima borda e fundo no hover.
+    ───────────────────────────────────────── */
+    .base-card {
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .base-card:hover {
+      border-color: var(--blue);
+      background: #f5f3ff; /* levíssimo roxo-azulado no hover */
+    }
+
+    /* ─────────────────────────────────────────
+       ÍCONE DO CARD
+       Quadrado arredondado com fundo azul claro
+       e SVG centralizado pelo flex.
+    ───────────────────────────────────────── */
+    .base-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .base-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: #1d4ed8;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .base-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      color: var(--black);
+    }
+
+    .base-card p {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    /* ─────────────────────────────────────────
+       RODAPÉ DO CARD
+       Linha inferior dentro do card que separa
+       o conteúdo principal do botão de ação.
+       
+       margin-top: auto → empurra o rodapé para
+       o fundo do card independente do conteúdo acima.
+       padding-top + border-top → divisor visual sutil.
+    ───────────────────────────────────────── */
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: flex-end; /* botão alinhado à direita */
+    }
+
+    /* ─────────────────────────────────────────
+       BOTÃO ARQUIVAR (dentro do card)
+       Botão pequeno e discreto — não disputa
+       atenção com o conteúdo principal do card.
+       
+       display: flex + gap → ícone e texto lado a lado.
+       font-size menor que o .btn padrão (11px vs 13px)
+       para ficar mais leve visualmente.
+    ───────────────────────────────────────── */
+    .btn-archive {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: 'Sora', sans-serif;
+      cursor: pointer;
+      border: 1px solid var(--gray-300);
+      background: transparent;
+      color: var(--gray-500);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-archive svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor; /* herda a cor do texto — muda junto no hover */
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .btn-archive:hover {
+      background: #FFF7ED;       /* laranja bem claro — tom de "atenção" leve */
+      color: #c2570a;            /* laranja escuro para o texto */
+      border-color: #fdba74;     /* laranja claro para a borda */
+    }
+
+    /* ─────────────────────────────────────────
+       SEÇÃO DE BASES ARQUIVADAS
+       Área colapsável abaixo das bases ativas.
+       margin-top → separa visualmente das bases ativas.
+    ───────────────────────────────────────── */
+    .archived-section {
+      margin-top: 36px;
+    }
+
+    /* ─────────────────────────────────────────
+       TOGGLE DE ARQUIVADAS
+       Linha clicável que expande/colapsa a seção.
+       
+       É um <button> por acessibilidade (focável,
+       ativável por teclado), mas estilizado como
+       linha de texto com ícone de seta.
+    ───────────────────────────────────────── */
+    .archived-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-700);
+      margin-bottom: 16px;
+    }
+
+    .archived-toggle:hover {
+      color: var(--black);
+    }
+
+    /* ─────────────────────────────────────────
+       ÍCONE DE SETA DO TOGGLE
+       Roda 90° quando a seção está aberta.
+       
+       transition → suaviza a rotação.
+       A classe .open é adicionada via JS ao clicar.
+    ───────────────────────────────────────── */
+    .toggle-arrow {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    .archived-toggle.open .toggle-arrow {
+      transform: rotate(90deg); /* seta vira para baixo quando aberto */
+    }
+
+    /* ─────────────────────────────────────────
+       CONTEÚDO COLAPSÁVEL
+       Escondido por padrão (display: none).
+       Quando a classe .visible é adicionada via JS,
+       o grid aparece com animação de fade.
+    ───────────────────────────────────────── */
+    .archived-content {
+      display: none;
+      animation: fadeIn 0.2s ease; /* aparece suavemente */
+    }
+
+    .archived-content.visible {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─────────────────────────────────────────
+       CARD ARQUIVADO
+       Variação do .base-card com visual "apagado".
+       opacity reduzida e fundo acinzentado indicam
+       que o item está inativo — não foi excluído.
+    ───────────────────────────────────────── */
+    .base-card.archived {
+      opacity: 0.65;
+      background: var(--gray-100);
+      border-color: var(--gray-200);
+    }
+
+    .base-card.archived:hover {
+      opacity: 1;
+      border-color: var(--gray-500);
+      background: var(--gray-200);
+    }
+
+    /* Ícone do card arquivado fica cinza em vez de azul */
+    .base-card.archived .base-icon {
+      background: var(--gray-200);
+    }
+
+    .base-card.archived .base-icon svg {
+      stroke: var(--gray-500);
+    }
+
+    /* ─────────────────────────────────────────
+       MODAL DE CONFIRMAÇÃO
+       Overlay escuro sobre a tela inteira.
+       position: fixed → cobre tudo, mesmo ao rolar.
+       z-index alto → fica acima de qualquer elemento.
+       
+       display: none por padrão — aparece via JS
+       quando o usuário clica em "Arquivar".
+    ───────────────────────────────────────── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0; /* atalho para top/right/bottom/left: 0 */
+      background: rgba(0, 0, 0, 0.35); /* fundo semitransparente */
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.visible {
+      display: flex; /* centraliza o modal na tela */
+    }
+
+    /* ─────────────────────────────────────────
+       CAIXA DO MODAL
+       Cartão branco centralizado sobre o overlay.
+       max-width limita a largura em telas grandes.
+       box-shadow → elevação visual sobre o overlay.
+    ───────────────────────────────────────── */
+    .modal-box {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 380px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    }
+
+    .modal-box h3 {
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* ─────────────────────────────────────────
+       AÇÕES DO MODAL
+       Dois botões lado a lado alinhados à direita.
+       gap → espaçamento entre "Cancelar" e "Arquivar".
+    ───────────────────────────────────────── */
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Botão de confirmar arquivamento — tom laranja/âmbar */
+    .btn-confirm-archive {
+      background: #ea6a0a;
+      color: var(--white);
+      border-color: #ea6a0a;
+    }
+
+    .btn-confirm-archive:hover {
+      background: #c2570a;
+      border-color: #c2570a;
+    }

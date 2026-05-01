@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Base Conhecimento — Login</title>
+  <link rel="stylesheet" href="./styles/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="left">
+    <div class="circle-mid"></div>
+
+    <div class="badge">
+      <span class="dot"></span>
+      Sistema Integrado
+    </div>
+
+    <h1>Base<br>Conhecimento</h1>
+
+    <p class="desc">
+      Cadastre seus conhecimentos, compartilhe com a equipe e acesse informações importantes de forma rápida e fácil.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <h3>Tempo real</h3>
+        <p>Dados atualizados</p>
+      </div>
+      <div class="stat">
+        <h3>Seguro</h3>
+        <p>Acesso corporativo</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <form id="loginForm">
+    <div class="card">
+      <p class="label">Acesso Restrito</p>
+      <h2>Bem-vindo</h2>
+      <p class="sub">Use suas credenciais da rede corporativa</p>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label for="username">Usuário</label>
+        <input type="text" id="username" placeholder="seu.usuario" autocomplete="username"/>
+      </div>
+
+      <div class="field">
+        <label for="password">Senha</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+      <p id="errorMessage" style="color: red; display: none;"></p>
+      <button class="btn" type="submit">Entrar</button>
+
+      <p class="help">
+        Problemas de acesso?
+        <a href="http://10.110.170.23/glpi/front/ticket.form.php">Contate o suporte de TI</a>
+      </p>
+    </div>
+    </form>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script type="module" src="./js/index.js"></script>
+</body>
+</html>
